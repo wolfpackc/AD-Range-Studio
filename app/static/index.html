@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AD Range Studio</title>
+  <link rel="stylesheet" href="/static/app.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+<div id="app" class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">AD</div><div><strong>AD Range Studio</strong><span>v0.1 • Active Directory Lab</span></div></div>
+    <button id="newScenarioBtn" class="primary full">+ Crear escenario AD</button>
+    <div class="quick-create"><button data-quick="micro">Micro</button><button data-quick="kerberos">Kerberos</button><button data-quick="bloodhound">BloodHound</button><button data-quick="surprise">Sorpresa</button></div>
+    <div class="section-label">ESCENARIOS</div><div id="scenarioList" class="scenario-list"></div><div class="sidebar-actions"><button id="importBtn" class="full">Importar escenario</button><input id="importFile" type="file" accept="application/json,.adrange" hidden/></div>
+    <div class="sidebar-footer"><div class="safe-badge">Simulación aislada</div><small>Sin ejecución contra redes externas</small></div>
+  </aside>
+  <main class="workspace">
+    <header class="topbar">
+      <div><div id="scenarioTitle" class="scenario-title">Cargando…</div><div id="scenarioMeta" class="scenario-meta"></div></div>
+      <div class="top-actions"><span id="saveState" class="save-state">Autosave</span><button id="duplicateBtn">Duplicar</button><button id="exportBtn">Exportar</button><button id="checkpointBtn">Checkpoint</button><button id="resetBtn" class="danger-ghost">Reset</button></div>
+    </header>
+    <div class="content-grid">
+      <section class="main-panel">
+        <nav class="tabs">
+          <button class="tab active" data-tab="terminal">Terminal</button><button class="tab" data-tab="graph">AD Graph</button><button class="tab" data-tab="workflows">Workflows</button><button class="tab" data-tab="directory">Directory</button><button class="tab" data-tab="notes">Notes</button><button class="tab" data-tab="timeline">Timeline</button><button class="tab" data-tab="replay">Replay</button><button class="tab" data-tab="analysis">Analysis</button><button class="tab" data-tab="docs">Docs</button>
+        </nav>
+        <div id="terminal" class="tab-view active terminal-view">
+          <div class="terminal-toolbar"><span>Kali Linux • AD assessment simulator</span><div><button id="terminalTopBtn">↑ Top</button><button id="terminalBottomBtn">↓ Bottom</button><span id="scopeBadge"></span></div></div>
+          <div id="terminalOutput" class="terminal-output" tabindex="0"></div>
+          <div class="terminal-input-row"><pre id="prompt" class="prompt"></pre><input id="commandInput" autocomplete="off" spellcheck="false" /></div>
+        </div>
+        <div id="graph" class="tab-view graph-view">
+          <div class="graph-toolbar"><div><strong>Active Directory Knowledge Graph</strong><span id="graphCount"></span></div><div class="graph-controls"><select id="graphMode"><option value="attack">Attack Path</option><option value="directory">Directory</option><option value="kerberos">Kerberos</option><option value="services">Services</option><option value="credentials">Credentials & Tickets</option></select><select id="graphVisual"><option value="plotly">Plotly Interactive</option><option value="asset">Asset / Server Map</option><option value="classic">Classic Diagram</option></select><button id="fitGraphBtn">Auto layout</button><button id="zoomInBtn">Zoom +</button><button id="zoomOutBtn">Zoom −</button><button id="resetGraphBtn">Reset view</button><button id="fullscreenGraphBtn">Expandir</button><button id="saveLayoutBtn">Guardar layout</button></div></div>
+          <div id="graphFilters" class="graph-filters"></div><div id="graphViewport" class="graph-viewport"><div id="plotlyGraph" class="plotly-graph"></div><svg id="graphSvg" class="hidden" viewBox="0 0 1400 760"></svg></div><div id="graphInspector" class="graph-inspector">Selecciona un nodo para ver su procedencia, relaciones y estado.</div>
+        </div>
+        <div id="workflows" class="tab-view workflow-view"><div class="workflow-head"><div><h2>Flujos de trabajo AD</h2><p>Diagramas de metodología y razonamiento. Puedes ampliar cada uno, hacer zoom y moverlo horizontalmente.</p></div><div><button id="openPdfGuide">Abrir PDF</button> <button id="workflowResetAll">Reset zoom</button></div></div><div id="workflowList" class="workflow-list"></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
