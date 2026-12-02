@@ -1,8 +1,8 @@
-version: '3.8'
 services:
-  app:
+  ad-range-studio:
     build: .
     ports:
       - "8000:8000"
     volumes:
-      - .:/app
+      - ./data:/app/data
+    restart: unless-stopped
